@@ -85,3 +85,6 @@ details.abstract p { margin-top: 0.5em; }
 /* Links in body text: no underline until hover */
 .page__content a { text-decoration: none; }
 .page__content a:hover { text-decoration: underline; }
+
+/* Plain list entries (teaching) */
+.page__content p.item { margin-bottom: 1.2em; line-height: 1.55; }
