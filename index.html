@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos J. Pérez</title>
+<meta name="description" content="Carlos J. Pérez, Assistant Professor of Economics at Universidad Andrés Bello.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
+<style>
+/* VOICE  modern, direct, confident
+   IDEA   the portrait's deep-blue night sky becomes the page: one colour field holding name and face
+   PICTURE the photo melting into a full-height Dark Lake panel, name set very large above it
+   COLOUR Dark Lake #002A3A panel, white, Light Lake #3EB1C8 on dark, Lake #007396 on white
+   TYPE   Hanken Grotesk 800 for the name, Hanken Grotesk for text
+   LAYOUT laptop: fixed left panel (name, role, contact, photo), scrolling content right; phone: panel on top */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1418);--ink:light-dark(#14212a,#e4edf0);--mute:light-dark(#5b6870,#9fb0b7);--link:light-dark(#007396,#3EB1C8);--line:light-dark(#e2e8ea,#1f2f36);--field:#002A3A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid #3EB1C8;outline-offset:3px;border-radius:2px}
+.layout{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);min-height:100%}
+.panel{background:var(--field);color:#fff;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.panel .txt{padding:clamp(32px,5vw,64px) clamp(24px,4vw,56px) 0;position:relative;z-index:1}
+h1{font-weight:800;font-size:clamp(46px,5.6vw,84px);line-height:.98;letter-spacing:-.035em;margin:0 0 20px}
+.role{margin:0;font-size:18px;color:#cfe4ea}
+.role b{color:#fff;font-weight:700}
+.contact{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:16px}
+.contact a{color:#3EB1C8;font-weight:500}
+.portrait{flex:1;position:relative;min-height:240px}
+.portrait img{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
+.content{padding:clamp(32px,5vw,72px) clamp(24px,5vw,80px) 48px;max-width:860px}
+.lead{font-size:clamp(21px,2vw,25px);line-height:1.45;margin:0 0 18px;font-weight:500;letter-spacing:-.01em}
+.content p{max-width:64ch}
+h2{font-size:15px;font-weight:700;color:var(--link);margin:56px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.item{padding:18px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .t{font-size:21px;font-weight:700;line-height:1.3;letter-spacing:-.01em;margin:0}
+.item .m{color:var(--mute);margin:4px 0 0}
+.item .m i{color:var(--ink)}
+.item .l{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-weight:500;font-size:16px}
+.yr{float:right;color:var(--mute);font-variant-numeric:tabular-nums;margin-left:16px;white-space:nowrap;font-size:16px;padding-top:4px}
+details{font-size:16px}
+summary{cursor:pointer;color:var(--link);font-weight:500}
+details p{color:var(--mute);margin:6px 0 0}
+footer{color:var(--mute);font-size:14px;margin-top:56px}
+@media(max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .panel{position:relative;height:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%)}
+  .panel .txt{padding-bottom:32px}
+  .portrait{min-height:0}
+  .portrait img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 35%);mask-image:linear-gradient(to right,transparent 0,#000 35%)}
+}
+@media(max-width:520px){
+  .panel{grid-template-columns:minmax(0,1fr)}
+  .portrait{height:260px;order:-1}
+  .portrait img{-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent 100%);mask-image:linear-gradient(to bottom,#000 60%,transparent 100%)}
+  .panel .txt{padding-top:0;margin-top:-40px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="panel">
+    <div class="txt">
+      <h1>Carlos J. Pérez</h1>
+      <p class="role"><b>Assistant Professor of Economics</b><br>Universidad Andrés Bello<br>Santiago, Chile</p>
+      <div class="contact">
+        <a href="mailto:carlos.perez.g@unab.cl">carlos.perez.g@unab.cl</a>
+        <a href="https://orcid.org/0000-0002-9288-0900">ORCID</a>
+      </div>
+    </div>
+    <div class="portrait"><img src="profile.jpg" alt="Portrait of Carlos J. Pérez"></div>
+  </aside>
+
+  <main class="content">
+    <p class="lead">I am an economic theorist. My current research is on money creation by banks: what determines the price and the quantity of the money banks create when they lend, and what it implies for the economy.</p>
+    <p>Earlier work studied speculative bubbles, currency crises, and technology adoption. I am also Academic Program Director of <i>Economía para Todos</i> at the School of Economics and Business of Universidad Andrés Bello, an introductory economics program developed with the University of Chicago's <a href="https://econ4everyone.uchicago.edu">Economics for Everyone</a> initiative. I received my PhD in Economics from <a href="https://www.uc3m.es">Universidad Carlos III de Madrid</a>.</p>
+
+    <h2>Research</h2>
+    <div class="item">
+      <span class="yr">forthcoming</span>
+      <p class="t">The Price and the Quantity of Bank Money</p>
+      <p class="m">with Elton Dusha. <i>Economic Modelling</i>.</p>
+      <div class="l"><a href="https://bfi.uchicago.edu/working-papers/the-price-and-the-quantity-of-bank-money/">Working paper</a></div>
+      <details><summary>Abstract</summary><p>Banks create money when they lend. We ask what determines its price and quantity in an economy without fiat money, reserve requirements, or a central bank.</p></details>
+    </div>
+    <div class="item">
+      <span class="yr">2015</span>
+      <p class="t">Disruption Costs, Learning by Doing, and Technology Adoption</p>
+      <p class="m">with Carlos J. Ponce. <i>International Journal of Industrial Organization</i> 41: 64–75.</p>
+      <div class="l"><a href="https://doi.org/10.1016/j.ijindorg.2015.03.010">Journal</a></div>
+    </div>
+    <div class="item">
+      <span class="yr">2012</span>
+      <p class="t">Bubbles, Currency Speculation, and Technology Adoption</p>
+      <p class="m">Book, Funcas. Doctoral dissertation, Universidad Carlos III de Madrid; Enrique Fuentes Quintana Award for doctoral theses.</p>
+      <div class="l"><a href="https://www.funcas.es/wp-content/uploads/Migracion/Publicaciones/PDF/1833.pdf">PDF</a></div>
+    </div>
+
+    <h2>Teaching</h2>
+    <div class="item">
+      <p class="t">Economía para Todos</p>
+      <p class="m">Introductory economics, developed with the University of Chicago's Economics for Everyone initiative. Academic Program Director.</p>
+    </div>
+    <div class="item">
+      <p class="t">Finanzas Corporativas</p>
+      <p class="m">Corporate finance, Ingeniería Comercial. Course coordinator.</p>
+    </div>
+
+    <footer>Carlos J. Pérez, Universidad Andrés Bello</footer>
+  </main>
+</div>
+<script>
+  // open links to other sites in a new tab
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    if (a.hostname !== window.location.hostname) {
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+    }
+  });
+</script>
+</body>
+</html>
