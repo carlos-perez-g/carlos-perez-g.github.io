@@ -14,7 +14,7 @@
    PICTURE the photo melting into a full-height Dark Lake panel, name set very large above it
    COLOUR Dark Lake #002A3A panel, white, Light Lake #3EB1C8 on dark, Lake #007396 on white
    TYPE   Hanken Grotesk 800 for the name, Hanken Grotesk for text
-   LAYOUT laptop: fixed left panel (name, role, contact, photo), scrolling content right; phone: panel on top */
+   LAYOUT full-width banner on top (name left, photo right), content centred below; phone: photo, then name */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1418);--ink:light-dark(#14212a,#e4edf0);--mute:light-dark(#5b6870,#9fb0b7);--link:light-dark(#007396,#3EB1C8);--line:light-dark(#e2e8ea,#1f2f36);--field:#002A3A}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -22,19 +22,20 @@ html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 a:focus-visible{outline:2px solid #3EB1C8;outline-offset:3px;border-radius:2px}
-.layout{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);min-height:100%}
-.panel{background:var(--field);color:#fff;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow:hidden}
-.panel .txt{padding:clamp(32px,5vw,64px) clamp(24px,4vw,56px) 0;position:relative;z-index:1}
-h1{font-weight:800;font-size:clamp(46px,5.6vw,84px);line-height:.98;letter-spacing:-.035em;margin:0 0 20px}
+.layout{display:block}
+.panel{background:var(--field);color:#fff;position:relative;overflow:hidden}
+.panel .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);min-height:380px}
+.panel .txt{padding:clamp(36px,5vw,64px) max(5vw,24px) clamp(36px,5vw,56px);position:relative;z-index:1;align-self:center}
+h1{font-weight:800;font-size:clamp(46px,6vw,84px);line-height:.98;letter-spacing:-.035em;margin:0 0 20px}
 .role{margin:0;font-size:18px;color:#cfe4ea}
 .role b{color:#fff;font-weight:700}
 .contact{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:16px}
 .contact a{color:#3EB1C8;font-weight:500}
-.portrait{flex:1;position:relative;min-height:240px}
-.portrait img{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
-.content{padding:clamp(32px,5vw,72px) clamp(24px,5vw,80px) 48px;max-width:860px}
+.portrait{position:relative;min-height:240px}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 40%,#000 82%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 40%,#000 82%,transparent 100%)}
+.content{padding:clamp(36px,5vw,64px) max(5vw,24px) 48px;max-width:820px;margin:0 auto}
 .lead{font-size:clamp(21px,2vw,25px);line-height:1.45;margin:0 0 18px;font-weight:500;letter-spacing:-.01em}
-.content p{max-width:64ch}
+.content p{max-width:none}
 h2{font-size:15px;font-weight:700;color:var(--link);margin:56px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line)}
 .item{padding:18px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
@@ -47,15 +48,8 @@ details{font-size:16px}
 summary{cursor:pointer;color:var(--link);font-weight:500}
 details p{color:var(--mute);margin:6px 0 0}
 footer{color:var(--mute);font-size:14px;margin-top:56px}
-@media(max-width:860px){
-  .layout{grid-template-columns:minmax(0,1fr)}
-  .panel{position:relative;height:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42%)}
-  .panel .txt{padding-bottom:32px}
-  .portrait{min-height:0}
-  .portrait img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 35%);mask-image:linear-gradient(to right,transparent 0,#000 35%)}
-}
 @media(max-width:520px){
-  .panel{grid-template-columns:minmax(0,1fr)}
+  .panel .in{grid-template-columns:minmax(0,1fr);min-height:0}
   .portrait{height:260px;order:-1}
   .portrait img{-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent 100%);mask-image:linear-gradient(to bottom,#000 60%,transparent 100%)}
   .panel .txt{padding-top:0;margin-top:-40px}
@@ -64,7 +58,7 @@ footer{color:var(--mute);font-size:14px;margin-top:56px}
 </head>
 <body>
 <div class="layout">
-  <aside class="panel">
+  <header class="panel"><div class="in">
     <div class="txt">
       <h1>Carlos J. Pérez</h1>
       <p class="role"><b>Assistant Professor of Economics</b><br>Universidad Andrés Bello<br>Santiago, Chile</p>
@@ -74,7 +68,7 @@ footer{color:var(--mute);font-size:14px;margin-top:56px}
       </div>
     </div>
     <div class="portrait"><img src="profile.jpg" alt="Portrait of Carlos J. Pérez"></div>
-  </aside>
+  </div></header>
 
   <main class="content">
     <p class="lead">I am an economic theorist. My current research is on money creation by banks: what determines the price and the quantity of the money banks create when they lend, and what it implies for the economy.</p>
