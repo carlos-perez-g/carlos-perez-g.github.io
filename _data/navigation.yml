@@ -1,0 +1,7 @@
+# Order of the links in the header of the website.
+main:
+  - title: "Research"
+    url: /research/
+
+  - title: "Teaching"
+    url: /teaching/
