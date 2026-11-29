@@ -37,7 +37,7 @@ h1{font-weight:800;font-size:clamp(40px,5vw,52px);line-height:1;letter-spacing:-
 .contact{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:17px}
 .contact a{color:var(--fieldlink);font-weight:500}
 .portrait{display:flex;align-items:flex-end;justify-content:flex-end;padding-top:20px}
-.portrait img{--bleed:min(70px,calc(max(5vw,24px) - 12px));display:block;width:calc(100% + var(--bleed));max-width:340px;height:auto;margin-right:calc(-1 * var(--bleed))}
+.portrait img{--grow:min(60px,8vw);display:block;width:calc(100% + var(--grow));max-width:320px;height:auto;margin-left:calc(-1 * var(--grow));flex-shrink:0}
 .content{padding:48px max(5vw,24px) 48px;max-width:740px;margin:0 auto}
 .lead{font-size:clamp(21.25px,2vw,26.5px);line-height:1.45;margin:0 0 18px;font-weight:500;letter-spacing:-.01em}
 .content p{max-width:none;text-wrap:pretty}
@@ -54,7 +54,7 @@ footer strong{color:var(--ink);font-weight:700}
 @media(max-width:520px){
   .panel .in{grid-template-columns:minmax(0,1fr);min-height:0}
   .portrait{order:-1;justify-content:flex-start;padding:20px 24px 0}
-  .portrait img{width:134px;height:143px}
+  .portrait img{width:134px;height:143px;margin-left:0}
   .panel .in{padding:0}
   .panel .txt{padding:10px 24px 28px}
 }
@@ -71,7 +71,7 @@ footer strong{color:var(--ink);font-weight:700}
         <a href="https://orcid.org/0000-0002-9288-0900">ORCID</a>
       </div>
     </div>
-    <div class="portrait"><img src="portrait-3.jpg" alt="Portrait of Carlos J. Pérez"></div>
+    <div class="portrait"><img src="portrait-4.jpg" alt="Portrait of Carlos J. Pérez"></div>
   </div></header>
 
   <main class="content">
