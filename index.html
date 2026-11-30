@@ -125,9 +125,11 @@ footer strong{color:var(--ink);font-weight:700}
   </main>
 </div>
 <script>
-  // open links to other sites in a new tab
-  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
-    if (a.hostname !== window.location.hostname) {
+  // open links to other sites, and PDFs, in a new tab
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var external = /^https?:/.test(a.getAttribute('href')) && a.hostname !== window.location.hostname;
+    var pdf = /\.pdf$/i.test(a.pathname);
+    if (external || pdf) {
       a.setAttribute('target', '_blank');
       a.setAttribute('rel', 'noopener');
     }
